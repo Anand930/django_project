@@ -1,0 +1,43 @@
+# commands to setup 
+
+1. create virtual environment first by "py -m venv .venv"
+2. activate the virtual environment by '.\.venv\Scripts\activate'
+3. install Django -- 'pip install Django'
+4. freeze the pip -- "pip freeze > requirement.txt"
+5. create project -- 'django-admin startproject (projectName)'
+
+
+
+# Command to create supper user -- py manage.py createsuperuser
+
+super user id - Anand@gmail.com
+password - Anand@930
+
+
+
+
+# adding few things to setting.py
+
+MEDIA_URL = '/media/'
+MEDAI_ROOT = os.path.join(BASE_DIR,"media")
+
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [os.path.join(BASE_DIR,'static')]
+
+
+#FEW UPDATES IN URLS.py
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+
+# Template
+to add template in the setting set the 'DIRS': [os.path.join(BASE_DIR,"templates")],
+
+## models
+first create a model in model.py 
+register mode in the admin.py using admin.site.register(Tweet) , don't forget to import the Model which is "Tweet" here
+
+
+
